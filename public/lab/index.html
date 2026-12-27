@@ -28,7 +28,10 @@ button:focus-visible{outline:3px solid #2B4C7E;outline-offset:2px}
 .bar{position:relative;height:10px;background:#CDD3DA;border-radius:4px}
 .bar i{position:absolute;inset:0 auto 0 0;background:#2B4C7E;border-radius:4px}
 .bar .cash{background:#176B4E}
-.bar u{position:absolute;left:80%;top:-4px;bottom:-4px;width:2px;background:#14181F}
+.bar u{position:absolute;left:65%;top:-4px;bottom:-4px;width:2px;background:#14181F}
+summary{cursor:pointer;font-weight:600;font-size:15px;padding:11px 0;color:#2B4C7E}
+summary:focus-visible{outline:3px solid #2B4C7E}
+.game{padding:10px 0;border-top:1px solid #CDD3DA}
 .fact{font-size:15px;margin:4px 0}
 .good{color:#176B4E}.bad{color:#B81E33}
 </style>
@@ -41,12 +44,12 @@ button:focus-visible{outline:3px solid #2B4C7E;outline-offset:2px}
 <p class="soft">Last meeting was abnormally high or low, today's line is too, and the public is on it. We bet the other side, on paper.</p><div id="fits"></div></section>
 
 <section><h2>Who's on the over</h2>
-<p class="soft">Kalshi, 24 hours before the game. Bets counts people, money counts dollars. The black mark is 80% of bets, our bar for a heavy over.</p><div class="list" id="games"></div></section>
+<p class="soft">Kalshi, 24 hours before the game. Bets counts people, money counts dollars. The black mark is 65% of bets, the bar for the public being on it.</p><div class="list" id="games"></div></section>
 
 <section><h2>Theory record</h2><p class="soft" id="rec"></p><div class="list" id="bets"></div></section>
 
 <section><h2>NFL ideas, backtested</h2>
-<p class="soft">1999 to today at closing lines, unless it says otherwise. You need about 52.4% to break even. Everything stays on paper.</p><div class="list" id="ideas"></div></section>
+<p class="soft">Your theory comes first and always uses all three rules. You need about 52.4% to break even. Everything stays on paper.</p><div class="list" id="ideas"></div></section>
 
 <section><h2>Other ideas</h2>
 <p class="soft">Results from our earlier tests.</p><div class="list" id="other"></div></section>
@@ -92,11 +95,13 @@ function drawBoard(d){
   const c = r => d.bets.filter(b => b.result === r).length, w = c("won"), l = c("lost"), p = c("pending");
   $("rec").textContent = `${w} won, ${l} lost, ${p} waiting. Only bets that passed all three rules count.`;
   $("bets").replaceChildren(...d.bets.map(b => el("div", "row", el("div", "top", el("strong", "", b.bet), el("span", "num " + (b.result === "won" ? "good" : b.result === "lost" ? "bad" : ""), b.result === "pending" ? "Waiting" : b.result === "won" ? "Won" : b.result === "lost" ? "Lost" : "Push")), el("p", "soft", `${b.game}, ${b.date}. ${b.why}.`))));
+  const games = g => el("details", "", el("summary", "", `See all ${g.length} games`), ...g.map(x => el("div", "game", el("div", "top", el("span", "", x.bet), el("span", "num " + (x.result === "Won" ? "good" : x.result === "Lost" ? "bad" : ""), x.result)),
+    el("p", "soft", `Public on ${x.on}: ${x.bets}% of bets, ${x.money}% of money`), el("p", "soft", x.info))));
   const has = v => v !== null && v !== undefined;
   const idea = b => {
     const facts = [has(b.bets) && b.bets.toLocaleString() + " bets", has(b.won) && b.won.toFixed(1) + "% won"].filter(Boolean).join(", ");
     return el("div", "row", el("div", "top", el("strong", "", b.name), has(b.ret) ? el("span", "num " + (b.ret > 0 ? "good" : "bad"), (b.ret > 0 ? "+" : "") + b.ret.toFixed(1) + "%") : ""),
-      el("p", "soft", b.rule), el("p", "fact", (facts ? facts + ". " : "") + b.note), el("p", "soft", el("b", "", "Missing: "), b.missing));
+      el("p", "soft", b.rule), el("p", "fact", (facts ? facts + ". " : "") + b.note), el("p", "soft", el("b", "", "Missing: "), b.missing), ...(b.games && b.games.length ? [games(b.games)] : []));
   };
   $("ideas").replaceChildren(...d.ideas.map(idea));
   $("other").replaceChildren(...(d.other || []).map(idea));

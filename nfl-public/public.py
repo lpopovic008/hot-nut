@@ -61,7 +61,7 @@ for x in GAMES: x["home_team"], x["away_team"] = FIX.get(x["home_team"], x["home
 
 
 def theory(A, B, kick):
-    """A total counts at 60+ or 27 or less last time AND today's total 3+ points above (or below) what these two teams' games are usually lined at this season. A side counts at a 14+ point win, favored again. Heavy public: over 80%+, under 60%+, side 65%+ of bets."""
+    """A total counts at 60+ or 27 or less last time AND today's total 3+ points above (or below) what these two teams' games are usually lined at this season. A side counts at a 14+ point win, favored again. The public is on it at 65%+ of bets, same bar for over, under and side."""
     M = [x for x in GAMES if {x["home_team"], x["away_team"]} == {A, B}]; day = lambda x: ts(x["gameday"] + "T17:00:00+00:00")
     T = [x for x in M if abs(day(x) - kick) < 2 * 86400]; L = [x for x in M if x["home_score"] and day(x) < kick - 2 * 86400]
     if not T or not L or not T[0]["spread_line"] or not T[0]["total_line"]: return print("  THEORY: no line or last meeting on file")
@@ -73,8 +73,8 @@ def theory(A, B, kick):
     if usual: print(f"  USUAL TOTAL for these teams: {usual:.1f}. Today is {abs(off):.1f} {'above' if off >= 0 else 'below'}")
     ov, n = SHARE.get("TOTAL", (.5, 0)); sa = SHARE.get("WINNER", (.5, 0))[0]; on = sa if win == A else 1 - sa; dog = B if win == A else A
     C = []
-    if pts >= 60 and off >= 3: C.append((f"UNDER {tot:g}", f"{ov:.0%} of bets on the over, needs 80%", ov >= .8 and n >= 200, n))
-    if pts <= 27 and off <= -3: C.append((f"OVER {tot:g}", f"{1-ov:.0%} of bets on the under, needs 60%", ov <= .4 and n >= 200, n))
+    if pts >= 60 and off >= 3: C.append((f"UNDER {tot:g}", f"{ov:.0%} of bets on the over, needs 65%", ov >= .65 and n >= 200, n))
+    if pts <= 27 and off <= -3: C.append((f"OVER {tot:g}", f"{1-ov:.0%} of bets on the under, needs 65%", ov <= .35 and n >= 200, n))
     if mar >= 14 and fav == win: C.append((f"{dog} +{abs(sp):g}", f"{on:.0%} of bets on {win}, needs 65%", on >= .65, 999))
     for bet, why, ok, k in C: print(f"  THEORY: {'FITS, paper bet' if ok else 'public part fails for'} {bet} ({why}{', too few bets yet' if k < 200 else ''})")
     if not C: print("  THEORY: last meeting wasn't extreme, or today's line isn't extreme the same way")

@@ -11,40 +11,493 @@
  ],
  "ideas": [
   {
-   "name": "Extreme rematch, high total",
-   "rule": "60+ points last time, and today's total is 3+ above what these teams are usually lined at. Bet the under.",
-   "bets": 133,
-   "won": 60.9,
-   "ret": 16.3,
-   "note": "2-1 this season. Made money in all four eras. With 60+ last time but a normal line, it won only 49.6%. Last meeting must be within 13 months.",
-   "missing": "Public bets only exist for 2025 and 2026, so they aren't in this number."
+   "name": "Your theory: high total",
+   "rule": "60+ points last time, today's total 3+ above usual, 65%+ of bets on the over. Bet the under.",
+   "bets": 15,
+   "won": 60.0,
+   "ret": 14.5,
+   "note": "9-6. All three rules, every game.",
+   "missing": "Seasons before 2025. Kalshi has no public bets for them.",
+   "games": [
+    {
+     "bet": "BUF at DEN, under 53.5",
+     "info": "Dec 25, 2026. 63 points last time, usual line 46.4, final 44.",
+     "bets": 66,
+     "money": 50,
+     "on": "over",
+     "result": "Won"
+    },
+    {
+     "bet": "TEN at DET, under 53.5",
+     "info": "Dec 13, 2026. 66 points last time, usual line 47.3, final 55.",
+     "bets": 79,
+     "money": 74,
+     "on": "over",
+     "result": "Lost"
+    },
+    {
+     "bet": "DAL at SEA, under 50.5",
+     "info": "Dec 7, 2026. 76 points last time, usual line 46.7, final 46.",
+     "bets": 66,
+     "money": 67,
+     "on": "over",
+     "result": "Won"
+    },
+    {
+     "bet": "TEN at JAC, under 47.5",
+     "info": "Nov 29, 2026. 63 points last time, usual line 43.4, final 57.",
+     "bets": 69,
+     "money": 92,
+     "on": "over",
+     "result": "Lost"
+    },
+    {
+     "bet": "CIN at WAS, under 54.5",
+     "info": "Nov 23, 2026. 71 points last time, usual line 46.3, final 42.",
+     "bets": 71,
+     "money": 82,
+     "on": "over",
+     "result": "Won"
+    },
+    {
+     "bet": "DAL at IND, under 51.5",
+     "info": "Nov 8, 2026. 73 points last time, usual line 47.3, final 50.",
+     "bets": 74,
+     "money": 96,
+     "on": "over",
+     "result": "Won"
+    },
+    {
+     "bet": "LV at SF, under 51.5",
+     "info": "Nov 8, 2026. 71 points last time, usual line 47.2, final 55.",
+     "bets": 74,
+     "money": 95,
+     "on": "over",
+     "result": "Lost"
+    },
+    {
+     "bet": "BAL at BUF, under 54.5",
+     "info": "Nov 1, 2026. 81 points last time, usual line 48.6, final 46.",
+     "bets": 87,
+     "money": 93,
+     "on": "over",
+     "result": "Won"
+    },
+    {
+     "bet": "DAL at GB, under 53.5",
+     "info": "Oct 18, 2026. 80 points last time, usual line 47.0, final 36.",
+     "bets": 84,
+     "money": 82,
+     "on": "over",
+     "result": "Won"
+    },
+    {
+     "bet": "BUF at LAR, under 55.5",
+     "info": "Oct 12, 2026. 86 points last time, usual line 47.5, final 71.",
+     "bets": 70,
+     "money": 70,
+     "on": "over",
+     "result": "Lost"
+    },
+    {
+     "bet": "DET at CAR, under 52.5",
+     "info": "Oct 4, 2026. 66 points last time, usual line 47.7, final 58.",
+     "bets": 82,
+     "money": 86,
+     "on": "over",
+     "result": "Lost"
+    },
+    {
+     "bet": "BAL at MIN, under 48.5",
+     "info": "Nov 9, 2025. 65 points last time, usual line 45.2, final 46.",
+     "bets": 68,
+     "money": 77,
+     "on": "over",
+     "result": "Won"
+    },
+    {
+     "bet": "KC at BUF, under 53.5",
+     "info": "Nov 2, 2025. 61 points last time, usual line 48.1, final 49.",
+     "bets": 71,
+     "money": 89,
+     "on": "over",
+     "result": "Won"
+    },
+    {
+     "bet": "BAL at MIA, under 51.5",
+     "info": "Oct 30, 2025. 75 points last time, usual line 45.7, final 34.",
+     "bets": 68,
+     "money": 68,
+     "on": "over",
+     "result": "Won"
+    },
+    {
+     "bet": "TEN at IND, under 47.5",
+     "info": "Oct 26, 2025. 61 points last time, usual line 44.0, final 52.",
+     "bets": 68,
+     "money": 81,
+     "on": "over",
+     "result": "Lost"
+    }
+   ]
   },
   {
-   "name": "Extreme rematch, high total, with the public",
-   "rule": "Same rule, and 70%+ of bets are on the over. Any last meeting counts.",
-   "bets": 8,
-   "won": 62.5,
-   "ret": 19.3,
-   "note": "5-3. With our stricter 80% bar it's 2-1.",
-   "missing": "Far too few games. Kalshi's public bets start in 2025, and 54 of 521 games had under 200 bets on the total."
+   "name": "Your theory: low total",
+   "rule": "27 points or fewer last time, today's total 3+ below usual, 65%+ of bets on the under. Bet the over.",
+   "bets": 0,
+   "won": null,
+   "ret": null,
+   "note": "No game has passed all three rules. The most any had on the under was 58%. The four with over half are listed, and the over went 3-1.",
+   "missing": "Seasons before 2025. Kalshi has no public bets for them.",
+   "games": [
+    {
+     "bet": "NE at LAC, over 36.5",
+     "info": "Nov 29, 2026. 19 points last time, usual line 44.8, final 45.",
+     "bets": 55,
+     "money": 15,
+     "on": "under",
+     "result": "Won"
+    },
+    {
+     "bet": "DEN at PIT, over 36.5",
+     "info": "Nov 27, 2026. 19 points last time, usual line 42.4, final 32.",
+     "bets": 58,
+     "money": 50,
+     "on": "under",
+     "result": "Lost"
+    },
+    {
+     "bet": "ATL at NYJ, over 38.5",
+     "info": "Nov 30, 2025. 21 points last time, usual line 44.2, final 51.",
+     "bets": 52,
+     "money": 57,
+     "on": "under",
+     "result": "Won"
+    },
+    {
+     "bet": "JAC at HOU, over 37.5",
+     "info": "Nov 9, 2025. 27 points last time, usual line 43.7, final 65.",
+     "bets": 52,
+     "money": 44,
+     "on": "under",
+     "result": "Won"
+    }
+   ]
   },
   {
-   "name": "Extreme rematch, low total",
-   "rule": "27 points or fewer last time, and today's total is 3+ below usual. Bet the over.",
-   "bets": 108,
-   "won": 52.8,
-   "ret": 0.8,
-   "note": "1-2 this season. No edge on its own. When half or more of the bets were on the under it went 3-1.",
-   "missing": "Public bets only exist for 2025 and 2026, so they aren't in this number."
-  },
-  {
-   "name": "Extreme rematch, blowout",
-   "rule": "Won by 14+ last time and favored again. Bet the other team.",
-   "bets": 913,
-   "won": 51.0,
-   "ret": -2.6,
-   "note": "15-9 this season. With 65%+ of bets on last time's winner it went 18-20.",
-   "missing": "Public bets only exist for 2025 and 2026, so only the 18-20 part has them."
+   "name": "Your theory: blowout",
+   "rule": "Won by 14+ last time, favored again, 65%+ of bets on them. Bet the other team.",
+   "bets": 38,
+   "won": 47.4,
+   "ret": -9.6,
+   "note": "18-20. All three rules, every game.",
+   "missing": "Seasons before 2025. Kalshi has no public bets for them.",
+   "games": [
+    {
+     "bet": "TEN +3.5 vs WAS",
+     "info": "Dec 6, 2026. WAS won by 23 last time.",
+     "bets": 71,
+     "money": 84,
+     "on": "WAS",
+     "result": "Won"
+    },
+    {
+     "bet": "NO +6.5 vs GB",
+     "info": "Dec 6, 2026. GB won by 34 last time.",
+     "bets": 71,
+     "money": 97,
+     "on": "GB",
+     "result": "Lost"
+    },
+    {
+     "bet": "ATL +6.5 vs DET",
+     "info": "Dec 6, 2026. DET won by 14 last time.",
+     "bets": 72,
+     "money": 47,
+     "on": "DET",
+     "result": "Lost"
+    },
+    {
+     "bet": "TB +3.5 vs DET",
+     "info": "Nov 22, 2026. DET won by 15 last time.",
+     "bets": 73,
+     "money": 77,
+     "on": "DET",
+     "result": "Lost"
+    },
+    {
+     "bet": "TEN +10.5 vs JAC",
+     "info": "Nov 15, 2026. JAC won by 34 last time.",
+     "bets": 70,
+     "money": 94,
+     "on": "JAC",
+     "result": "Lost"
+    },
+    {
+     "bet": "NYJ +8.5 vs BUF",
+     "info": "Nov 15, 2026. BUF won by 27 last time.",
+     "bets": 81,
+     "money": 98,
+     "on": "BUF",
+     "result": "Lost"
+    },
+    {
+     "bet": "CAR +3 vs DEN",
+     "info": "Nov 8, 2026. DEN won by 14 last time.",
+     "bets": 75,
+     "money": 90,
+     "on": "DEN",
+     "result": "Lost"
+    },
+    {
+     "bet": "ATL +3 vs CIN",
+     "info": "Nov 8, 2026. CIN won by 18 last time.",
+     "bets": 67,
+     "money": 68,
+     "on": "CIN",
+     "result": "Lost"
+    },
+    {
+     "bet": "WAS +8.5 vs SEA",
+     "info": "Sep 27, 2026. SEA won by 24 last time.",
+     "bets": 77,
+     "money": 91,
+     "on": "SEA",
+     "result": "Won"
+    },
+    {
+     "bet": "MIA +10 vs KC",
+     "info": "Sep 27, 2026. KC won by 19 last time.",
+     "bets": 72,
+     "money": 81,
+     "on": "KC",
+     "result": "Lost"
+    },
+    {
+     "bet": "ARI +7.5 vs SF",
+     "info": "Sep 27, 2026. SF won by 19 last time.",
+     "bets": 73,
+     "money": 86,
+     "on": "SF",
+     "result": "Won"
+    },
+    {
+     "bet": "TEN +7 vs PHI",
+     "info": "Sep 20, 2026. PHI won by 25 last time.",
+     "bets": 83,
+     "money": 83,
+     "on": "PHI",
+     "result": "Won"
+    },
+    {
+     "bet": "CAR +3 vs CHI",
+     "info": "Sep 13, 2026. CHI won by 26 last time.",
+     "bets": 70,
+     "money": 77,
+     "on": "CHI",
+     "result": "Lost"
+    },
+    {
+     "bet": "NYJ +12.5 vs BUF",
+     "info": "Jan 4, 2026. BUF won by 20 last time.",
+     "bets": 66,
+     "money": 94,
+     "on": "BUF",
+     "result": "Lost"
+    },
+    {
+     "bet": "NYG +2.5 vs MIN",
+     "info": "Dec 21, 2025. MIN won by 22 last time.",
+     "bets": 75,
+     "money": 86,
+     "on": "MIN",
+     "result": "Lost"
+    },
+    {
+     "bet": "WAS +7 vs PHI",
+     "info": "Dec 20, 2025. PHI won by 32 last time.",
+     "bets": 67,
+     "money": 88,
+     "on": "PHI",
+     "result": "Lost"
+    },
+    {
+     "bet": "ATL +7 vs SEA",
+     "info": "Dec 7, 2025. SEA won by 20 last time.",
+     "bets": 69,
+     "money": 92,
+     "on": "SEA",
+     "result": "Lost"
+    },
+    {
+     "bet": "NO +7.5 vs TB",
+     "info": "Dec 7, 2025. TB won by 20 last time.",
+     "bets": 75,
+     "money": 96,
+     "on": "TB",
+     "result": "Won"
+    },
+    {
+     "bet": "CLE +7.5 vs BAL",
+     "info": "Nov 16, 2025. BAL won by 24 last time.",
+     "bets": 67,
+     "money": 94,
+     "on": "BAL",
+     "result": "Won"
+    },
+    {
+     "bet": "TEN +5.5 vs HOU",
+     "info": "Nov 16, 2025. HOU won by 26 last time.",
+     "bets": 77,
+     "money": 86,
+     "on": "HOU",
+     "result": "Won"
+    },
+    {
+     "bet": "WAS +2.5 vs MIA",
+     "info": "Nov 16, 2025. MIA won by 30 last time.",
+     "bets": 73,
+     "money": 84,
+     "on": "MIA",
+     "result": "Lost"
+    },
+    {
+     "bet": "NYJ +1.5 vs CLE",
+     "info": "Nov 9, 2025. CLE won by 17 last time.",
+     "bets": 68,
+     "money": 79,
+     "on": "CLE",
+     "result": "Won"
+    },
+    {
+     "bet": "NYG +2.5 vs SF",
+     "info": "Nov 2, 2025. SF won by 18 last time.",
+     "bets": 79,
+     "money": 84,
+     "on": "SF",
+     "result": "Lost"
+    },
+    {
+     "bet": "ATL +5.5 vs NE",
+     "info": "Nov 2, 2025. NE won by 25 last time.",
+     "bets": 65,
+     "money": 77,
+     "on": "NE",
+     "result": "Won"
+    },
+    {
+     "bet": "CLE +7 vs NE",
+     "info": "Oct 26, 2025. NE won by 23 last time.",
+     "bets": 68,
+     "money": 89,
+     "on": "NE",
+     "result": "Lost"
+    },
+    {
+     "bet": "HOU +3 vs SEA",
+     "info": "Oct 20, 2025. SEA won by 20 last time.",
+     "bets": 66,
+     "money": 69,
+     "on": "SEA",
+     "result": "Lost"
+    },
+    {
+     "bet": "ATL +3.5 vs BUF",
+     "info": "Oct 13, 2025. BUF won by 14 last time.",
+     "bets": 77,
+     "money": 80,
+     "on": "BUF",
+     "result": "Won"
+    },
+    {
+     "bet": "CAR +3 vs DAL",
+     "info": "Oct 12, 2025. DAL won by 16 last time.",
+     "bets": 75,
+     "money": 85,
+     "on": "DAL",
+     "result": "Won"
+    },
+    {
+     "bet": "DEN +3.5 vs PHI",
+     "info": "Oct 5, 2025. PHI won by 17 last time.",
+     "bets": 68,
+     "money": 81,
+     "on": "PHI",
+     "result": "Won"
+    },
+    {
+     "bet": "CAR +1.5 vs MIA",
+     "info": "Oct 5, 2025. MIA won by 21 last time.",
+     "bets": 65,
+     "money": 78,
+     "on": "MIA",
+     "result": "Won"
+    },
+    {
+     "bet": "JAC +3.5 vs SF",
+     "info": "Sep 28, 2025. SF won by 31 last time.",
+     "bets": 67,
+     "money": 72,
+     "on": "SF",
+     "result": "Won"
+    },
+    {
+     "bet": "NYG +6 vs LAC",
+     "info": "Sep 28, 2025. LAC won by 16 last time.",
+     "bets": 74,
+     "money": 87,
+     "on": "LAC",
+     "result": "Won"
+    },
+    {
+     "bet": "CHI +1.5 vs DAL",
+     "info": "Sep 21, 2025. DAL won by 20 last time.",
+     "bets": 82,
+     "money": 85,
+     "on": "DAL",
+     "result": "Won"
+    },
+    {
+     "bet": "LV +3.5 vs LAC",
+     "info": "Sep 15, 2025. LAC won by 14 last time.",
+     "bets": 71,
+     "money": 80,
+     "on": "LAC",
+     "result": "Lost"
+    },
+    {
+     "bet": "NYJ +6 vs BUF",
+     "info": "Sep 14, 2025. BUF won by 26 last time.",
+     "bets": 76,
+     "money": 89,
+     "on": "BUF",
+     "result": "Lost"
+    },
+    {
+     "bet": "KC +1.5 vs PHI",
+     "info": "Sep 14, 2025. PHI won by 18 last time.",
+     "bets": 69,
+     "money": 79,
+     "on": "PHI",
+     "result": "Lost"
+    },
+    {
+     "bet": "NYJ +3 vs PIT",
+     "info": "Sep 7, 2025. PIT won by 22 last time.",
+     "bets": 71,
+     "money": 80,
+     "on": "PIT",
+     "result": "Won"
+    },
+    {
+     "bet": "CLE +5.5 vs CIN",
+     "info": "Sep 7, 2025. CIN won by 18 last time.",
+     "bets": 78,
+     "money": 91,
+     "on": "CIN",
+     "result": "Won"
+    }
+   ]
   },
   {
    "name": "Line swing, close records",
