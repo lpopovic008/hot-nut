@@ -1,4 +1,4 @@
-Run Sun Dec 27 2026 03:48 PM Central
+Run Sun Dec 27 2026 03:55 PM Central
 
 TEN vs LV   (24 hours up to about kickoff)
   WINNER: 9,030 bets, $338,072
@@ -29,14 +29,14 @@ SF vs KC   (24 hours up to about kickoff)
   THEORY: last meeting wasn't extreme, or today's line isn't extreme the same way
 
 JAC vs DAL   (24 hours up to now)
-  WINNER: 11,655 bets, $320,509
+  WINNER: 12,024 bets, $333,521
     Bets     61% JAC / 39% DAL
-    Dollars  59% JAC / 41% DAL
+    Dollars  60% JAC / 40% DAL
     Without bets of $5,000+ (3): dollars 64% JAC / 36% DAL
-  TOTAL (about 56.5): 1,218 bets, $493,475
+  TOTAL (about 56.5): 1,241 bets, $496,431
     Bets     81% OVER / 19% UNDER
     Dollars  97% OVER / 3% UNDER
-    Without bets of $5,000+ (6): dollars 89% OVER / 11% UNDER
+    Without bets of $5,000+ (6): dollars 88% OVER / 12% UNDER
     Lines counted: 51.5, 52.5, 53.5, 54.5, 55.5, 56.5, 59.5. Far-off lines are left out.
   LAST TIME (2022-12-18): DAL 34, JAC 40. Now JAC -3, total 56.5
   USUAL TOTAL for these teams: 47.5. Today is 9.0 above
@@ -44,7 +44,7 @@ JAC vs DAL   (24 hours up to now)
   Note: that last meeting is over a year old, outside our backtest.
 
 NYG vs DET   (24 hours up to now)
-  WINNER: 3,221 bets, $69,297
+  WINNER: 3,268 bets, $69,835
     Bets     47% NYG / 53% DET
     Dollars  41% NYG / 59% DET
   TOTAL (about 49.5): 105 bets, $2,875
