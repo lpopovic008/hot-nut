@@ -94,9 +94,9 @@ for g, ms in sorted(W.items(), key=lambda k: k[1][0].get("expected_expiration_ti
     for m in tot:
         if num(m.get("volume_fp")) == 0: continue
         c = get(f"/series/KXNFLTOTAL/markets/{m['ticker']}/candlesticks", start_ts=int(hi - 86400), end_ts=int(hi), period_interval=60).get("candlesticks") or []
-        q = [(num((k.get("yes_bid") or {}).get("close_dollars")) + num((k.get("yes_ask") or {}).get("close_dollars"))) / 2 for k in c]
-        price = q[-1] if q and q[-1] else (num(m.get("yes_bid_dollars")) + num(m.get("yes_ask_dollars"))) / 2
-        if .35 <= price <= .65: used.append((abs(price - .5), num(m.get("floor_strike")))); X += [(s == "yes", d) for s, d in bets(m["ticker"], lo, hi)]
+        q = [(num((k.get("yes_bid") or {}).get("close_dollars")), num((k.get("yes_ask") or {}).get("close_dollars"))) for k in c]
+        b, k = q[-1] if q and q[-1][1] else (num(m.get("yes_bid_dollars")), num(m.get("yes_ask_dollars")))
+        if k - b <= .2 and .35 <= (b + k) / 2 <= .65:      # a wide gap means nobody is really pricing that line used.append((abs(price - .5), num(m.get("floor_strike")))); X += [(s == "yes", d) for s, d in bets(m["ticker"], lo, hi)]
     show(f"TOTAL (about {min(used)[1]:g})" if used else "TOTAL", "OVER", "UNDER", X)
     if used: print(f"    Lines counted: {', '.join(f'{k:g}' for k in sorted(u[1] for u in used))}. Far-off lines are left out.")
     theory(A, B, kick)
