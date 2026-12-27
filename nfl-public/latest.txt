@@ -1,15 +1,15 @@
-Run Sun Dec 27 2026 03:03 PM Central
+Run Sun Dec 27 2026 03:06 PM Central
 
 PIT vs CAR   (24 hours up to about kickoff)
   WINNER: 17,276 bets, $1,899,467
     Bets     49% PIT / 51% CAR
     Dollars  15% PIT / 85% CAR
     Without bets of $5,000+ (18): dollars 35% PIT / 65% CAR
-  TOTAL (about 10.5): 1,238 bets, $179,753
+  TOTAL (about 42.5): 1,238 bets, $179,753
     Bets     54% OVER / 46% UNDER
     Dollars  69% OVER / 31% UNDER
     Without bets of $5,000+ (3): dollars 47% OVER / 53% UNDER
-    Lines counted: 10.5, 13.5, 16.5, 19.5, 40.5, 41.5, 42.5, 43.5, 44.5, 45.5, 46.5. Far-off lines are left out.
+    Lines counted: 40.5, 41.5, 42.5, 43.5, 44.5, 45.5, 46.5. Far-off lines are left out.
   LAST TIME (2022-12-18): PIT 24, CAR 16. Now CAR -3, total 42.5
   THEORY: last meeting wasn't extreme, or the line doesn't agree
 
@@ -65,38 +65,38 @@ NO vs ARI   (24 hours up to about kickoff)
   LAST TIME (2025-09-07): ARI 20, NO 13. Now NO -7.5, total 44.5
   THEORY: last meeting wasn't extreme, or the line doesn't agree
 
-TEN vs LV   (24 hours up to now)
-  WINNER: 8,798 bets, $320,569
+TEN vs LV   (24 hours up to about kickoff)
+  WINNER: 9,030 bets, $338,072
     Bets     36% TEN / 64% LV
-    Dollars  27% TEN / 73% LV
+    Dollars  28% TEN / 72% LV
     Without bets of $5,000+ (1): dollars 28% TEN / 72% LV
-  TOTAL (about 51.5): 1,975 bets, $543,301
+  TOTAL (about 51.5): 2,090 bets, $587,901
     Bets     84% OVER / 16% UNDER
     Dollars  94% OVER / 6% UNDER
-    Without bets of $5,000+ (18): dollars 89% OVER / 11% UNDER
+    Without bets of $5,000+ (20): dollars 90% OVER / 10% UNDER
     Lines counted: 48.5, 49.5, 50.5, 51.5, 52.5, 53.5, 54.5, 57.5. Far-off lines are left out.
   LAST TIME (2025-10-12): TEN 10, LV 20. Now LV -2.5, total 52.5
   THEORY: last meeting wasn't extreme, or the line doesn't agree
 
 SF vs KC   (24 hours up to now)
-  WINNER: 37,162 bets, $2,416,332
+  WINNER: 38,111 bets, $2,560,106
     Bets     63% SF / 37% KC
-    Dollars  58% SF / 42% KC
-    Without bets of $5,000+ (27): dollars 64% SF / 36% KC
-  TOTAL (about 47.5): 1,530 bets, $131,761
-    Bets     51% OVER / 49% UNDER
-    Dollars  61% OVER / 39% UNDER
-    Without bets of $5,000+ (5): dollars 52% OVER / 48% UNDER
+    Dollars  57% SF / 43% KC
+    Without bets of $5,000+ (29): dollars 64% SF / 36% KC
+  TOTAL (about 47.5): 1,607 bets, $140,950
+    Bets     50% OVER / 50% UNDER
+    Dollars  58% OVER / 42% UNDER
+    Without bets of $5,000+ (5): dollars 49% OVER / 51% UNDER
     Lines counted: 45.5, 46.5, 47.5, 48.5, 49.5, 50.5, 51.5. Far-off lines are left out.
-  LAST TIME (2024-10-20): KC 28, SF 18. Now SF -2.5, total 47.5
+  LAST TIME (2024-10-20): KC 28, SF 18. Now SF -1.5, total 47.5
   THEORY: last meeting wasn't extreme, or the line doesn't agree
 
 JAC vs DAL   (24 hours up to now)
-  WINNER: 9,275 bets, $254,624
+  WINNER: 9,356 bets, $258,258
     Bets     61% JAC / 39% DAL
-    Dollars  58% JAC / 42% DAL
-    Without bets of $5,000+ (3): dollars 63% JAC / 37% DAL
-  TOTAL (about 56.5): 1,045 bets, $487,774
+    Dollars  59% JAC / 41% DAL
+    Without bets of $5,000+ (3): dollars 64% JAC / 36% DAL
+  TOTAL (about 56.5): 1,053 bets, $488,144
     Bets     83% OVER / 17% UNDER
     Dollars  98% OVER / 2% UNDER
     Without bets of $5,000+ (6): dollars 90% OVER / 10% UNDER
@@ -106,13 +106,13 @@ JAC vs DAL   (24 hours up to now)
   Note: that last meeting is over a year old, outside our backtest.
 
 NYG vs DET   (24 hours up to now)
-  WINNER: 2,834 bets, $58,619
+  WINNER: 2,841 bets, $58,554
     Bets     47% NYG / 53% DET
     Dollars  43% NYG / 57% DET
-  TOTAL (about 49.5): 95 bets, $1,979
-    Bets     68% OVER / 32% UNDER
+  TOTAL (about 49.5): 96 bets, $1,980
+    Bets     69% OVER / 31% UNDER
     Dollars  29% OVER / 71% UNDER
     Lines counted: 46.5, 47.5, 48.5, 49.5, 50.5, 51.5, 52.5. Far-off lines are left out.
   LAST TIME (2025-11-23): NYG 27, DET 34. Now DET -6, total 50.5
-  THEORY: public part fails for UNDER 50.5 (68% of bets on the over, needs 80%, too few bets yet)
+  THEORY: public part fails for UNDER 50.5 (69% of bets on the over, needs 80%, too few bets yet)
 
