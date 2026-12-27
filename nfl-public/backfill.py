@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 p = argparse.ArgumentParser(description=__doc__); p.add_argument("--seasons", default="2025,2026"); p.add_argument("--limit", type=int, default=0)
-p.add_argument("--out", default="nfl-public/history.csv"); a = p.parse_args()
+p.add_argument("--missing", action="store_true", help="only pull games that are absent or empty in --out, and keep the rest"); p.add_argument("--out", default="nfl-public/history.csv"); a = p.parse_args()
 BASE = "https://external-api.kalshi.com/trade-api/v2"; num = lambda v: float(v or 0); lock = threading.Lock(); nxt = [0.]; now = time.time()
 ts = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
 
@@ -66,10 +66,19 @@ for x in sorted(G, key=lambda x: x["gameday"]):
             if abs(m) >= 14 and num(x["spread_line"]) and (x["h"] if num(x["spread_line"]) > 0 else x["a"]) == w: side = w
         todo.append((x, side))
     if x["home_score"]: prev[k] = x
+old = {r["game_id"]: list(r.values()) for r in csv.DictReader(open(a.out))} if a.missing else {}
+if a.missing: todo = [j for j in todo if j[0]["game_id"] not in old or old[j[0]["game_id"]][2] == "0"]
 if a.limit: todo = todo[:a.limit] + todo[-a.limit:]
 
 
 def one(j):
+    r = pull(j)
+    if r[2] or "LA" not in (j[0]["h"], j[0]["a"]): return r
+    x = dict(j[0]); lar = lambda t: "LAR" if t == "LA" else t; x["h"], x["a"] = lar(x["h"]), lar(x["a"])   # Kalshi's Rams code became LAR in 2026
+    return pull((x, lar(j[1])))
+
+
+def pull(j):
     x, side = j; kick = datetime.fromisoformat(f"{x['gameday']}T{x['gametime'] or '13:00'}").replace(tzinfo=ZoneInfo("America/New_York")); hi = kick.timestamp(); lo = hi - 86400
     tag = kick.strftime("%y%b%d").upper() + x["a"] + x["h"]; X = []; L = []; c = math.floor(num(x["total_line"]))
     for n in range(c - 5, c + 7):                       # ticker number = line rounded up, e.g. 43 is the 42.5 line
@@ -88,6 +97,7 @@ with ThreadPoolExecutor(6) as ex:
         try: R.append(f.result())
         except Exception as e: bad += 1; print("failed", j[0]["game_id"], e)
         if i % 25 == 0: print(i, "of", len(F), R[-1] if R else "", flush=True)
+if a.missing: old.update({r[0]: r for r in R}); R = list(old.values()); [r.__setitem__(2, int(r[2])) for r in R]
 with open(a.out, "w", newline="") as f:
     w = csv.writer(f); w.writerow("game_id kalshi_tag total_bets over_bets_share over_dollar_share over_dollar_share_small lines last_winner side_bets winner_bets_share winner_dollar_share winner_dollar_share_small".split()); w.writerows(R)
 print(f"{len(R)} games, {sum(r[2] > 0 for r in R)} with total bets, {sum(r[2] >= 200 for r in R)} with 200+, {bad} failed, {time.time()-now:.0f}s")

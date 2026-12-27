@@ -6,6 +6,7 @@ on:
     inputs:
       seasons: { default: "2025,2026" }
       limit: { default: "0" }
+      missing: { type: boolean, default: false }
 permissions:
   contents: write
 concurrency:
@@ -17,9 +18,10 @@ jobs:
     env:
       SEASONS: ${{ inputs.seasons }}
       LIMIT: ${{ inputs.limit }}
+      MISSING: ${{ inputs.missing && '--missing' || '' }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 nfl-public/backfill.py --seasons "$SEASONS" --limit "$LIMIT"
+      - run: python3 nfl-public/backfill.py --seasons "$SEASONS" --limit "$LIMIT" $MISSING
       - run: |
           [ "$LIMIT" = "0" ] || { cat nfl-public/history.csv; exit 0; }
           git config user.name "github-actions[bot]"

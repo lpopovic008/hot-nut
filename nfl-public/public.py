@@ -56,7 +56,7 @@ SHARE = {}
 try:
     with urllib.request.urlopen("https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv", timeout=60) as f: GAMES = list(csv.DictReader(io.StringIO(f.read().decode())))
 except Exception as e: GAMES = []; print(f"Couldn't load past games ({e}), so the theory check is skipped.")
-FIX = {"JAX": "JAC", "SD": "LAC", "STL": "LA", "OAK": "LV"}
+FIX = {"JAX": "JAC", "SD": "LAC", "STL": "LAR", "LA": "LAR", "OAK": "LV"}
 for x in GAMES: x["home_team"], x["away_team"] = FIX.get(x["home_team"], x["home_team"]), FIX.get(x["away_team"], x["away_team"])
 
 
@@ -83,7 +83,7 @@ def theory(A, B, kick):
 
 W = defaultdict(list)
 for m in pages("/markets", "markets", series_ticker="KXNFLGAME", status="open", limit=200): W[m["event_ticker"].split("-", 1)[1]].append(m)
-want = [t.upper().replace("JAX", "JAC") for t in a.teams]; n = 0
+want = [FIX.get(t.upper(), t.upper()) for t in a.teams]; n = 0
 for g, ms in sorted(W.items(), key=lambda k: k[1][0].get("expected_expiration_time") or ""):
     end = ms[0].get("expected_expiration_time"); kick = ts(end) - 3 * 3600 if end else now
     teams = [m["ticker"].rsplit("-", 1)[1] for m in ms]
@@ -104,4 +104,4 @@ for g, ms in sorted(W.items(), key=lambda k: k[1][0].get("expected_expiration_ti
     show(f"TOTAL (about {min(used)[1]:g})" if used else "TOTAL", "OVER", "UNDER", X)
     if used: print(f"    Lines counted: {', '.join(f'{k:g}' for k in sorted(u[1] for u in used))}. Far-off lines are left out.")
     theory(A, B, kick)
-print("" if n else "No matching games. Kalshi uses codes like JAC, LA, LAC, LV, NYG, WAS.")
+print("" if n else "No matching games. Kalshi uses codes like JAC, LAR, LAC, LV, NYG, WAS.")
