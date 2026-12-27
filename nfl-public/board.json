@@ -1,18 +1,168 @@
 {
-  "updated": "2026-12-27",
-  "bets": [
-    {"date": "Dec 27", "game": "Jaguars at Cowboys", "bet": "Under 54.5", "why": "74 points last time, 83% of bets on the over", "result": "pending"}
-  ],
-  "ideas": [
-    {"name": "Line swing, close records", "rule": "Spread moved 5+ toward last time's winner, now favored by 3+. Bet the other team.", "bets": 126, "won": 64.3, "ret": 22.7},
-    {"name": "Too-cheap favorites", "rule": "Line is 3+ smaller than records and scoring say. Bet the underdog.", "bets": 235, "won": 60.9, "ret": 16.2},
-    {"name": "Bad home team down at half", "rule": "Won 40% or less, down 7+ at half. Bet the opponent, second-half spread.", "bets": 207, "won": 60.4, "ret": 15.3},
-    {"name": "Rematch unders", "rule": "Last game went over by 7+, total is 4+ higher now. Bet the under.", "bets": 264, "won": 59.5, "ret": 13.5},
-    {"name": "High-scoring rematch", "rule": "60+ points last time, high total again. Bet the under. The public part isn't in this number.", "bets": 323, "won": 57.3, "ret": 9.3}
-  ],
-  "projects": [
-    {"name": "NFL public check", "status": "Running", "note": "Counts every Kalshi bet before games, by itself, on GitHub."},
-    {"name": "Arbitrage watcher", "status": "Testing", "note": "arbwatch compares Kalshi, Polymarket US and Novig. Runs in your codespace."},
-    {"name": "Copying CFO stock buys", "status": "Next", "note": "Buy when a CFO buys and the stock is up over 3 months. 19.2% a year in the backtest vs 14.0% for the S&P 500, with a 47% worst drop. Needs a paper test."}
-  ]
+ "updated": "2026-12-27",
+ "bets": [
+  {
+   "date": "Dec 27",
+   "game": "Jaguars at Cowboys",
+   "bet": "Under 54.5",
+   "why": "74 points last time, 83% of bets on the over",
+   "result": "pending"
+  }
+ ],
+ "ideas": [
+  {
+   "name": "Extreme rematch, all three rules",
+   "rule": "Extreme last meeting, line leans the same way, public is on it. Bet the other side.",
+   "bets": 42,
+   "won": 50.0,
+   "ret": -4.5,
+   "note": "21-21. Fading the last winner went 18-20, high totals under 2-1, low totals over 1-0.",
+   "missing": "Kalshi's public bets start in 2025. 69 of 517 games had under 200 bets on the total, and 2 games failed to load. Only 4 totals bets passed all three rules."
+  },
+  {
+   "name": "Extreme rematch, high total",
+   "rule": "60+ points last time, high total again. Bet the under, public ignored.",
+   "bets": 323,
+   "won": 56.7,
+   "ret": 8.2,
+   "note": "3-3 this season. If the last meeting was over 13 months ago, it lost 5.3% on 256 bets.",
+   "missing": "Public bets only exist for 2025 and 2026, so they aren't in this number."
+  },
+  {
+   "name": "Extreme rematch, low total",
+   "rule": "27 points or fewer last time, low total again. Bet the over, public ignored.",
+   "bets": 332,
+   "won": 54.2,
+   "ret": 3.5,
+   "note": "2-2 this season. About break-even if you get a line half a point worse.",
+   "missing": "Public bets only exist for 2025 and 2026, so they aren't in this number."
+  },
+  {
+   "name": "Extreme rematch, blowout",
+   "rule": "Won by 14+ last time and favored again. Bet the other team, public ignored.",
+   "bets": 913,
+   "won": 51.0,
+   "ret": -2.6,
+   "note": "15-9 this season, but a loser over 28 seasons.",
+   "missing": "Public bets only exist for 2025 and 2026, so they aren't in this number."
+  },
+  {
+   "name": "Line swing, close records",
+   "rule": "Spread moved 5+ toward last time's winner, now favored by 3+. Bet the other team.",
+   "bets": 126,
+   "won": 64.3,
+   "ret": 22.7,
+   "note": "0-2 this season. Only about 5 bets a year.",
+   "missing": "Records mean little early on, and older rematches are skipped. Public bets only exist for 2025 and 2026, so they aren't in this number."
+  },
+  {
+   "name": "Too-cheap favorites",
+   "rule": "Line is 3+ smaller than records and scoring say. Bet the underdog.",
+   "bets": 235,
+   "won": 60.9,
+   "ret": 16.2,
+   "note": "10-2 this season.",
+   "missing": "No injury news in the test beyond the starting quarterback. Public bets only exist for 2025 and 2026, so they aren't in this number."
+  },
+  {
+   "name": "Rematch unders",
+   "rule": "Last game went over by 7+, total is 4+ higher now. Bet the under.",
+   "bets": 264,
+   "won": 59.5,
+   "ret": 13.5,
+   "note": "3-3 this season. Made money in all four eras.",
+   "missing": "Public bets only exist for 2025 and 2026, so they aren't in this number."
+  },
+  {
+   "name": "Bad home team down at half",
+   "rule": "Won 40% or less, down 7+ at half. Bet the opponent, second-half spread.",
+   "bets": 574,
+   "won": 57.1,
+   "ret": 9.1,
+   "note": "Only +4.6% on the seasons we didn't use to find it.",
+   "missing": "Real second-half lines only cover 2011 to 2021, so this uses estimated lines."
+  },
+  {
+   "name": "Big money on the over",
+   "rule": "80%+ of the dollars on the over. Bet the over with them.",
+   "bets": 93,
+   "won": 63.4,
+   "ret": 21.1,
+   "note": "New, found while testing the public. 2025 and 2026 agree, but it needs new games to prove it.",
+   "missing": "Only two seasons. Dollars were counted right up to kickoff, so a bet placed earlier would see different numbers."
+  }
+ ],
+ "projects": [
+  {
+   "name": "NFL public check",
+   "status": "Running",
+   "note": "Counts every Kalshi bet before games, by itself, on GitHub."
+  },
+  {
+   "name": "Arbitrage watcher",
+   "status": "Testing",
+   "note": "arbwatch compares Kalshi, Polymarket US and Novig. Runs in your codespace."
+  },
+  {
+   "name": "Copying CFO stock buys",
+   "status": "Next",
+   "note": "Buy when a CFO buys and the stock is up over 3 months. 19.2% a year in the backtest vs 14.0% for the S&P 500, with a 47% worst drop. Needs a paper test."
+  }
+ ],
+ "other": [
+  {
+   "name": "CFO stock buys",
+   "rule": "Buy when a CFO buys and the stock is up over 3 months.",
+   "bets": null,
+   "won": null,
+   "ret": null,
+   "note": "19.2% a year vs 14.0% for the S&P 500. Worst drop 47%.",
+   "missing": "Insider data ends May 2026."
+  },
+  {
+   "name": "NBA totals at the open",
+   "rule": "Bet our number against the opening total.",
+   "bets": 2010,
+   "won": 53.8,
+   "ret": 2.7,
+   "note": "Too thin to live on.",
+   "missing": "Needs opening lines, which move within minutes."
+  },
+  {
+   "name": "NBA 95-cent favorites",
+   "rule": "Buy a team at 95 cents in the first half.",
+   "bets": 396,
+   "won": 98.2,
+   "ret": null,
+   "note": "About 1.5 cents a contract after costs.",
+   "missing": "Few seasons of live prices, and one loss wipes out many wins."
+  },
+  {
+   "name": "Kalshi ahead of sportsbooks",
+   "rule": "Bet the book when Kalshi moves first.",
+   "bets": null,
+   "won": null,
+   "ret": null,
+   "note": "Kalshi was first on 6 of 6 swings.",
+   "missing": "One afternoon of live odds. We need weeks of recorded live lines to backtest it."
+  },
+  {
+   "name": "Arbitrage",
+   "rule": "Buy both sides across sites for under $1.",
+   "bets": null,
+   "won": null,
+   "ret": null,
+   "note": "No backtest yet.",
+   "missing": "No price history across sites. The watcher has to run and save prices first."
+  },
+  {
+   "name": "oracle3 NBA props bot",
+   "rule": "Bet props where the bot sees a 2 cent edge.",
+   "bets": 10897,
+   "won": null,
+   "ret": -3.0,
+   "note": "Loses money. Dropped.",
+   "missing": "Nothing. It had enough data to fail."
+  }
+ ]
 }

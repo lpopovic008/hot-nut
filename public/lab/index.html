@@ -26,6 +26,7 @@ button:focus-visible{outline:3px solid #2B4C7E;outline-offset:2px}
 .bar{position:relative;height:10px;background:#CDD3DA;border-radius:4px;margin:8px 0 6px}
 .bar i{position:absolute;inset:0 auto 0 0;background:#2B4C7E;border-radius:4px}
 .bar u{position:absolute;left:80%;top:-4px;bottom:-4px;width:2px;background:#14181F}
+.fact{font-size:15px;margin:4px 0}
 .good{color:#176B4E}.bad{color:#B81E33}
 </style>
 </head>
@@ -41,8 +42,11 @@ button:focus-visible{outline:3px solid #2B4C7E;outline-offset:2px}
 
 <section><h2>Theory record</h2><p class="soft" id="rec"></p><div class="list" id="bets"></div></section>
 
-<section><h2>Our best NFL ideas</h2>
-<p class="soft">From past seasons. You need about 52.4% to break even. None are proven yet, so everything stays on paper.</p><div class="list" id="ideas"></div></section>
+<section><h2>NFL ideas, backtested</h2>
+<p class="soft">1999 to today at closing lines, unless it says otherwise. You need about 52.4% to break even. Everything stays on paper.</p><div class="list" id="ideas"></div></section>
+
+<section><h2>Other ideas</h2>
+<p class="soft">Results from our earlier tests.</p><div class="list" id="other"></div></section>
 
 <section><h2>What we're building</h2><div class="list" id="projects"></div></section>
 </main>
@@ -69,7 +73,7 @@ function drawGames(t){
   const f = g.flatMap(x => x.fits.map(p => {
     return el("div", "pick", el("span", "soft", x.name + (x.started ? " (started)" : "")), el("b", "", p[0]),
       el("p", "", `Last time: ${x.last} (${x.pts} points). ${p[1][0].toUpperCase() + p[1].slice(1)}.`),
-      ...(x.old ? [el("p", "soft", `Weak spot: that game was in ${x.year}, so it's outside our backtest.`)] : []));
+      ...(x.old ? [el("p", "soft", `Weak spot: that game was in ${x.year}. Rematches over 13 months old lost money in our backtest.`)] : []));
   }));
   $("fits").replaceChildren(...(f.length ? f : [el("div", "list", el("p", "row", "Nothing fits right now."))]));
   const rows = g.filter(x => x.over !== null).sort((a, b) => b.over - a.over).map(x => {
@@ -84,7 +88,14 @@ function drawBoard(d){
   const c = r => d.bets.filter(b => b.result === r).length, w = c("won"), l = c("lost"), p = c("pending");
   $("rec").textContent = `${w} won, ${l} lost, ${p} waiting. Only bets that passed all three rules count.`;
   $("bets").replaceChildren(...d.bets.map(b => el("div", "row", el("div", "top", el("strong", "", b.bet), el("span", "num " + (b.result === "won" ? "good" : b.result === "lost" ? "bad" : ""), b.result === "pending" ? "Waiting" : b.result === "won" ? "Won" : b.result === "lost" ? "Lost" : "Push")), el("p", "soft", `${b.game}, ${b.date}. ${b.why}.`))));
-  $("ideas").replaceChildren(...d.ideas.map(b => el("div", "row", el("div", "top", el("strong", "", b.name), el("span", "num", b.won + "% won")), el("p", "soft", `${b.rule} ${b.bets} bets, +${b.ret}% return.`))));
+  const has = v => v !== null && v !== undefined;
+  const idea = b => {
+    const facts = [has(b.bets) && b.bets.toLocaleString() + " bets", has(b.won) && b.won.toFixed(1) + "% won"].filter(Boolean).join(", ");
+    return el("div", "row", el("div", "top", el("strong", "", b.name), has(b.ret) ? el("span", "num " + (b.ret > 0 ? "good" : "bad"), (b.ret > 0 ? "+" : "") + b.ret.toFixed(1) + "%") : ""),
+      el("p", "soft", b.rule), el("p", "fact", (facts ? facts + ". " : "") + b.note), el("p", "soft", el("b", "", "Missing: "), b.missing));
+  };
+  $("ideas").replaceChildren(...d.ideas.map(idea));
+  $("other").replaceChildren(...(d.other || []).map(idea));
   $("projects").replaceChildren(...d.projects.map(b => el("div", "row", el("div", "top", el("strong", "", b.name), el("span", "num", b.status)), el("p", "soft", b.note))));
 }
 
