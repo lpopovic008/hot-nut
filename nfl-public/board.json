@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-27",
+  "bets": [
+    {"date": "Dec 27", "game": "Jaguars at Cowboys", "bet": "Under 54.5", "why": "74 points last time, 83% of bets on the over", "result": "pending"}
+  ],
+  "ideas": [
+    {"name": "Line swing, close records", "rule": "Spread moved 5+ toward last time's winner, now favored by 3+. Bet the other team.", "bets": 126, "won": 64.3, "ret": 22.7},
+    {"name": "Too-cheap favorites", "rule": "Line is 3+ smaller than records and scoring say. Bet the underdog.", "bets": 235, "won": 60.9, "ret": 16.2},
+    {"name": "Bad home team down at half", "rule": "Won 40% or less, down 7+ at half. Bet the opponent, second-half spread.", "bets": 207, "won": 60.4, "ret": 15.3},
+    {"name": "Rematch unders", "rule": "Last game went over by 7+, total is 4+ higher now. Bet the under.", "bets": 264, "won": 59.5, "ret": 13.5},
+    {"name": "High-scoring rematch", "rule": "60+ points last time, high total again. Bet the under. The public part isn't in this number.", "bets": 323, "won": 57.3, "ret": 9.3}
+  ],
+  "projects": [
+    {"name": "NFL public check", "status": "Running", "note": "Counts every Kalshi bet before games, by itself, on GitHub."},
+    {"name": "Arbitrage watcher", "status": "Testing", "note": "arbwatch compares Kalshi, Polymarket US and Novig. Runs in your codespace."},
+    {"name": "Copying CFO stock buys", "status": "Next", "note": "Buy when a CFO buys and the stock is up over 3 months. 19.2% a year in the backtest vs 14.0% for the S&P 500, with a 47% worst drop. Needs a paper test."}
+  ]
+}

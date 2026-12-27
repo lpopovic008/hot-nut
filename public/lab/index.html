@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E2E5EA">
+<title>HOT NUT Lab</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E2E5EA;color:#14181F;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+h1{font-size:26px;line-height:1.15;margin:0;letter-spacing:-.01em}
+h2{font-size:18px;margin:36px 0 4px}
+p{margin:0}.soft{color:#525A66;font-size:14px}
+button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border:1px solid #AEB7C4;border-radius:8px;background:#F2F4F7;color:#14181F}
+button:focus-visible{outline:3px solid #2B4C7E;outline-offset:2px}
+.pick{background:#14181F;color:#F2F4F7;border-radius:12px;padding:20px;margin-top:12px}
+.pick b{display:block;font-size:30px;line-height:1.15;margin:2px 0 8px}
+.pick .soft{color:#CDD3DA}
+.list{background:#F2F4F7;border-radius:12px;margin-top:12px;padding:0 16px}
+.row{padding:14px 0;border-top:1px solid #CDD3DA}.row:first-child{border-top:0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.top strong{font-weight:650}.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
+.bar{position:relative;height:10px;background:#CDD3DA;border-radius:4px;margin:8px 0 6px}
+.bar i{position:absolute;inset:0 auto 0 0;background:#2B4C7E;border-radius:4px}
+.bar u{position:absolute;left:80%;top:-4px;bottom:-4px;width:2px;background:#14181F}
+.good{color:#176B4E}.bad{color:#B81E33}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>HOT NUT Lab</h1><p class="soft" id="when">Loading...</p></div><button id="again">Refresh</button></header>
+
+<section aria-live="polite"><h2 style="margin-top:0">Fits the theory now</h2>
+<p class="soft">Extreme last meeting, today's line agrees, and the public is on it. We bet the other side, on paper.</p><div id="fits"></div></section>
+
+<section><h2>Who's betting the over</h2>
+<p class="soft">Share of Kalshi bets in the 24 hours before the game. The black mark is 80%, our bar for a heavy over.</p><div class="list" id="games"></div></section>
+
+<section><h2>Theory record</h2><p class="soft" id="rec"></p><div class="list" id="bets"></div></section>
+
+<section><h2>Our best NFL ideas</h2>
+<p class="soft">From past seasons. You need about 52.4% to break even. None are proven yet, so everything stays on paper.</p><div class="list" id="ideas"></div></section>
+
+<section><h2>What we're building</h2><div class="list" id="projects"></div></section>
+</main>
+<script>
+const RAW = "https://raw.githubusercontent.com/lpopovic008/hot-nut/main/nfl-public/";
+const $ = id => document.getElementById(id);
+function el(tag, cls, ...kids){ const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; }
+async function load(f){ const r = await fetch(RAW + f + "?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw Error(f + " " + r.status); return r.text(); }
+
+function parse(t){
+  return t.split(/\n\s*\n/).map(b => {
+    const h = b.match(/^(\w+) vs (\w+)\s+\((.*)\)/m); if (!h) return null;
+    const tot = b.match(/TOTAL \(about ([\d.]+)\): ([\d,]+) bets[^\n]*\n\s+Bets\s+(\d+)% OVER/);
+    const last = b.match(/LAST TIME \((\d{4})-\d\d-\d\d\): (\w+) (\d+), (\w+) (\d+)\. Now (.*), total ([\d.]+)/);
+    return {name: h[1] + " vs " + h[2], started: !/now$/.test(h[3]), line: tot && tot[1], n: tot && +tot[2].replace(/,/g, ""), over: tot && +tot[3],
+      year: last && last[1], last: last && `${last[2]} ${last[3]}, ${last[4]} ${last[5]}`, pts: last && +last[3] + +last[5], fits: [...b.matchAll(/FITS, paper bet (.+?) \((.+)\)/g)].map(m => [m[1], m[2]]),
+      old: /over a year old/.test(b)};
+  }).filter(Boolean);
+}
+
+function drawGames(t){
+  const g = parse(t), run = (t.match(/^Run (.+)$/m) || [])[1];
+  $("when").textContent = run ? "Bets counted " + run.replace(/ Central$/, " CT") : "No run time found";
+  const f = g.flatMap(x => x.fits.map(p => {
+    return el("div", "pick", el("span", "soft", x.name + (x.started ? " (started)" : "")), el("b", "", p[0]),
+      el("p", "", `Last time: ${x.last} (${x.pts} points). ${p[1][0].toUpperCase() + p[1].slice(1)}.`),
+      ...(x.old ? [el("p", "soft", `Weak spot: that game was in ${x.year}, so it's outside our backtest.`)] : []));
+  }));
+  $("fits").replaceChildren(...(f.length ? f : [el("div", "list", el("p", "row", "Nothing fits right now."))]));
+  const rows = g.filter(x => x.over !== null).sort((a, b) => b.over - a.over).map(x => {
+    const i = el("i"); i.style.width = x.over + "%";
+    return el("div", "row", el("div", "top", el("strong", "", x.name), el("span", "num", x.over + "% over")), el("div", "bar", i, el("u")),
+      el("p", "soft", `Total ${x.line}. ` + (x.last ? `Last time ${x.pts} points. ` : "") + `${x.n.toLocaleString()} bets` + (x.n < 200 ? ", too few to judge yet." : ".") + (x.started ? " Started." : "")));
+  });
+  $("games").replaceChildren(...(rows.length ? rows : [el("p", "row", "No NFL games in the last run.")]));
+}
+
+function drawBoard(d){
+  const c = r => d.bets.filter(b => b.result === r).length, w = c("won"), l = c("lost"), p = c("pending");
+  $("rec").textContent = `${w} won, ${l} lost, ${p} waiting. Only bets that passed all three rules count.`;
+  $("bets").replaceChildren(...d.bets.map(b => el("div", "row", el("div", "top", el("strong", "", b.bet), el("span", "num " + (b.result === "won" ? "good" : b.result === "lost" ? "bad" : ""), b.result === "pending" ? "Waiting" : b.result === "won" ? "Won" : b.result === "lost" ? "Lost" : "Push")), el("p", "soft", `${b.game}, ${b.date}. ${b.why}.`))));
+  $("ideas").replaceChildren(...d.ideas.map(b => el("div", "row", el("div", "top", el("strong", "", b.name), el("span", "num", b.won + "% won")), el("p", "soft", `${b.rule} ${b.bets} bets, +${b.ret}% return.`))));
+  $("projects").replaceChildren(...d.projects.map(b => el("div", "row", el("div", "top", el("strong", "", b.name), el("span", "num", b.status)), el("p", "soft", b.note))));
+}
+
+async function go(){
+  $("again").disabled = true;
+  const [a, b] = await Promise.allSettled([load("latest.txt").then(drawGames), load("board.json").then(t => drawBoard(JSON.parse(t)))]);
+  if (a.status === "rejected"){ $("when").textContent = "Couldn't load the latest bets. Tap Refresh."; }
+  if (b.status === "rejected"){ $("rec").textContent = "Couldn't load the record. Tap Refresh."; }
+  $("again").disabled = false;
+}
+$("again").onclick = go; go();
+</script>
+</body>
+</html>
