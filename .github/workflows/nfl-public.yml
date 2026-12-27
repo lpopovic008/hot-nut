@@ -1,0 +1,40 @@
+name: NFL public check
+
+# Counts Kalshi purchases before NFL games and checks the rematch theory. Paper only:
+# reads public prices, has no account or key, and can't place a bet.
+on:
+  schedule:                      # UTC. Central time (winter) in the comments
+    - cron: "17 17 * * 0,6"      # Sat, Sun 11:17 AM
+    - cron: "23 20 * * 0,6"      # Sat, Sun 2:23 PM
+    - cron: "7 0 * * 0,1,2,5"    # Sat, Sun, Mon, Thu 6:07 PM
+    - cron: "43 0 * * 0,1,2,5"   # Sat, Sun, Mon, Thu 6:43 PM
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nfl-public
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count the public
+        run: |
+          set -o pipefail
+          mkdir -p nfl-public/results
+          out="nfl-public/results/$(TZ=America/Chicago date +%Y-%m-%d_%H%M).txt"
+          { TZ=America/Chicago date "+Run %a %b %d %Y %I:%M %p Central"; python3 nfl-public/public.py; } 2>&1 | tee "$out"
+          cp "$out" nfl-public/latest.txt
+      - name: Save the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add nfl-public
+          git diff --staged --quiet && exit 0
+          git commit -m "NFL public check"
+          git pull --rebase && git push
