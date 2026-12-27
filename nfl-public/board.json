@@ -26,7 +26,7 @@
    "won": 62.5,
    "ret": 19.3,
    "note": "5-3. With our stricter 80% bar it's 2-1.",
-   "missing": "Far too few games. Kalshi's public bets start in 2025, and 69 of 517 games had under 200 bets on the total."
+   "missing": "Far too few games. Kalshi's public bets start in 2025, and 54 of 521 games had under 200 bets on the total."
   },
   {
    "name": "Extreme rematch, low total",
@@ -34,7 +34,7 @@
    "bets": 108,
    "won": 52.8,
    "ret": 0.8,
-   "note": "1-2 this season. No edge on its own. When half or more of the bets were on the under it went 3-0.",
+   "note": "1-2 this season. No edge on its own. When half or more of the bets were on the under it went 3-1.",
    "missing": "Public bets only exist for 2025 and 2026, so they aren't in this number."
   },
   {
@@ -85,9 +85,9 @@
   {
    "name": "Big money on the over",
    "rule": "80%+ of the dollars on the over. Bet the over with them.",
-   "bets": 93,
-   "won": 63.4,
-   "ret": 21.1,
+   "bets": 96,
+   "won": 63.5,
+   "ret": 21.3,
    "note": "New, found while testing the public. 2025 and 2026 agree, but it needs new games to prove it.",
    "missing": "Only two seasons. Dollars were counted right up to kickoff, so a bet placed earlier would see different numbers."
   }
