@@ -11,40 +11,40 @@
  ],
  "ideas": [
   {
-   "name": "Extreme rematch, all three rules",
-   "rule": "Extreme last meeting, line leans the same way, public is on it. Bet the other side.",
-   "bets": 42,
-   "won": 50.0,
-   "ret": -4.5,
-   "note": "21-21. Fading the last winner went 18-20, high totals under 2-1, low totals over 1-0.",
-   "missing": "Kalshi's public bets start in 2025. 69 of 517 games had under 200 bets on the total, and 2 games failed to load. Only 4 totals bets passed all three rules."
-  },
-  {
    "name": "Extreme rematch, high total",
-   "rule": "60+ points last time, high total again. Bet the under, public ignored.",
-   "bets": 323,
-   "won": 56.7,
-   "ret": 8.2,
-   "note": "3-3 this season. If the last meeting was over 13 months ago, it lost 5.3% on 256 bets.",
+   "rule": "60+ points last time, and today's total is 3+ above what these teams are usually lined at. Bet the under.",
+   "bets": 133,
+   "won": 60.9,
+   "ret": 16.3,
+   "note": "2-1 this season. Made money in all four eras. With 60+ last time but a normal line, it won only 49.6%. Last meeting must be within 13 months.",
    "missing": "Public bets only exist for 2025 and 2026, so they aren't in this number."
   },
   {
+   "name": "Extreme rematch, high total, with the public",
+   "rule": "Same rule, and 70%+ of bets are on the over. Any last meeting counts.",
+   "bets": 8,
+   "won": 62.5,
+   "ret": 19.3,
+   "note": "5-3. With our stricter 80% bar it's 2-1.",
+   "missing": "Far too few games. Kalshi's public bets start in 2025, and 69 of 517 games had under 200 bets on the total."
+  },
+  {
    "name": "Extreme rematch, low total",
-   "rule": "27 points or fewer last time, low total again. Bet the over, public ignored.",
-   "bets": 332,
-   "won": 54.2,
-   "ret": 3.5,
-   "note": "2-2 this season. About break-even if you get a line half a point worse.",
+   "rule": "27 points or fewer last time, and today's total is 3+ below usual. Bet the over.",
+   "bets": 108,
+   "won": 52.8,
+   "ret": 0.8,
+   "note": "1-2 this season. No edge on its own. When half or more of the bets were on the under it went 3-0.",
    "missing": "Public bets only exist for 2025 and 2026, so they aren't in this number."
   },
   {
    "name": "Extreme rematch, blowout",
-   "rule": "Won by 14+ last time and favored again. Bet the other team, public ignored.",
+   "rule": "Won by 14+ last time and favored again. Bet the other team.",
    "bets": 913,
    "won": 51.0,
    "ret": -2.6,
-   "note": "15-9 this season, but a loser over 28 seasons.",
-   "missing": "Public bets only exist for 2025 and 2026, so they aren't in this number."
+   "note": "15-9 this season. With 65%+ of bets on last time's winner it went 18-20.",
+   "missing": "Public bets only exist for 2025 and 2026, so only the 18-20 part has them."
   },
   {
    "name": "Line swing, close records",

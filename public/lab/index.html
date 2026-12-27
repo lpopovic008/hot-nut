@@ -23,8 +23,11 @@ button:focus-visible{outline:3px solid #2B4C7E;outline-offset:2px}
 .row{padding:14px 0;border-top:1px solid #CDD3DA}.row:first-child{border-top:0}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .top strong{font-weight:650}.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
-.bar{position:relative;height:10px;background:#CDD3DA;border-radius:4px;margin:8px 0 6px}
+.meter{display:grid;grid-template-columns:52px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin-top:6px}.meter .num{text-align:right}
+.meter+.soft{margin-top:6px}
+.bar{position:relative;height:10px;background:#CDD3DA;border-radius:4px}
 .bar i{position:absolute;inset:0 auto 0 0;background:#2B4C7E;border-radius:4px}
+.bar .cash{background:#176B4E}
 .bar u{position:absolute;left:80%;top:-4px;bottom:-4px;width:2px;background:#14181F}
 .fact{font-size:15px;margin:4px 0}
 .good{color:#176B4E}.bad{color:#B81E33}
@@ -35,10 +38,10 @@ button:focus-visible{outline:3px solid #2B4C7E;outline-offset:2px}
 <header><div><h1>HOT NUT Lab</h1><p class="soft" id="when">Loading...</p></div><button id="again">Refresh</button></header>
 
 <section aria-live="polite"><h2 style="margin-top:0">Fits the theory now</h2>
-<p class="soft">Extreme last meeting, today's line agrees, and the public is on it. We bet the other side, on paper.</p><div id="fits"></div></section>
+<p class="soft">Last meeting was abnormally high or low, today's line is too, and the public is on it. We bet the other side, on paper.</p><div id="fits"></div></section>
 
-<section><h2>Who's betting the over</h2>
-<p class="soft">Share of Kalshi bets in the 24 hours before the game. The black mark is 80%, our bar for a heavy over.</p><div class="list" id="games"></div></section>
+<section><h2>Who's on the over</h2>
+<p class="soft">Kalshi, 24 hours before the game. Bets counts people, money counts dollars. The black mark is 80% of bets, our bar for a heavy over.</p><div class="list" id="games"></div></section>
 
 <section><h2>Theory record</h2><p class="soft" id="rec"></p><div class="list" id="bets"></div></section>
 
@@ -59,9 +62,10 @@ async function load(f){ const r = await fetch(RAW + f + "?t=" + Date.now(), {cac
 function parse(t){
   return t.split(/\n\s*\n/).map(b => {
     const h = b.match(/^(\w+) vs (\w+)\s+\((.*)\)/m); if (!h) return null;
-    const tot = b.match(/TOTAL \(about ([\d.]+)\): ([\d,]+) bets[^\n]*\n\s+Bets\s+(\d+)% OVER/);
+    const tot = b.match(/TOTAL \(about ([\d.]+)\): ([\d,]+) bets[^\n]*\n\s+Bets\s+(\d+)% OVER[^\n]*\n\s+Dollars\s+(\d+)% OVER/);
+    const usual = b.match(/USUAL TOTAL for these teams: ([\d.]+)\. Today is ([\d.]+) (above|below)/);
     const last = b.match(/LAST TIME \((\d{4})-\d\d-\d\d\): (\w+) (\d+), (\w+) (\d+)\. Now (.*), total ([\d.]+)/);
-    return {name: h[1] + " vs " + h[2], started: !/now$/.test(h[3]), line: tot && tot[1], n: tot && +tot[2].replace(/,/g, ""), over: tot && +tot[3],
+    return {name: h[1] + " vs " + h[2], started: !/now$/.test(h[3]), line: tot && tot[1], n: tot && +tot[2].replace(/,/g, ""), over: tot && +tot[3], money: tot && +tot[4], usual: usual && `${usual[2]} ${usual[3]} usual`,
       year: last && last[1], last: last && `${last[2]} ${last[3]}, ${last[4]} ${last[5]}`, pts: last && +last[3] + +last[5], fits: [...b.matchAll(/FITS, paper bet (.+?) \((.+)\)/g)].map(m => [m[1], m[2]]),
       old: /over a year old/.test(b)};
   }).filter(Boolean);
@@ -77,9 +81,9 @@ function drawGames(t){
   }));
   $("fits").replaceChildren(...(f.length ? f : [el("div", "list", el("p", "row", "Nothing fits right now."))]));
   const rows = g.filter(x => x.over !== null).sort((a, b) => b.over - a.over).map(x => {
-    const i = el("i"); i.style.width = x.over + "%";
-    return el("div", "row", el("div", "top", el("strong", "", x.name), el("span", "num", x.over + "% over")), el("div", "bar", i, el("u")),
-      el("p", "soft", `Total ${x.line}. ` + (x.last ? `Last time ${x.pts} points. ` : "") + `${x.n.toLocaleString()} bets` + (x.n < 200 ? ", too few to judge yet." : ".") + (x.started ? " Started." : "")));
+    const meter = (label, v, cls, mark) => { const i = el("i", cls); i.style.width = v + "%"; return el("div", "meter", el("span", "", label), el("div", "bar", i, ...(mark ? [el("u")] : [])), el("span", "num", v + "%")); };
+    return el("div", "row", el("div", "top", el("strong", "", x.name), el("span", "num", "Total " + x.line)), meter("Bets", x.over, "", true), meter("Money", x.money, "cash", false),
+      el("p", "soft", (x.usual ? `Line is ${x.usual}. ` : "") + (x.last ? `Last time ${x.pts} points. ` : "") + `${x.n.toLocaleString()} bets` + (x.n < 200 ? ", too few to judge yet." : ".") + (x.started ? " Started." : "")));
   });
   $("games").replaceChildren(...(rows.length ? rows : [el("p", "row", "No NFL games in the last run.")]));
 }
