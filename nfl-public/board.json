@@ -1,24 +1,40 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "bets": [
   {
    "date": "Dec 27",
    "game": "Jaguars at Cowboys",
    "bet": "Under 54.5",
-   "why": "74 points last time, 83% of bets on the over",
-   "result": "pending"
+   "why": "74 points last time, 68% of bets on the over by kickoff. Final 54.",
+   "result": "won"
   }
  ],
  "ideas": [
   {
    "name": "Your theory: high total",
    "rule": "60+ points last time, today's total 3+ above usual, 65%+ of bets on the over. Bet the under.",
-   "bets": 15,
-   "won": 60.0,
-   "ret": 14.5,
-   "note": "9-6. All three rules, every game.",
+   "bets": 17,
+   "won": 64.7,
+   "ret": 23.5,
+   "note": "11-6. All three rules, every game.",
    "missing": "Seasons before 2025. Kalshi has no public bets for them.",
    "games": [
+    {
+     "bet": "NYG at DET, under 50.5",
+     "info": "Dec 28, 2026. 61 points last time, usual line 47.3, final 27.",
+     "bets": 67,
+     "money": 75,
+     "on": "over",
+     "result": "Won"
+    },
+    {
+     "bet": "JAC at DAL, under 57.5",
+     "info": "Dec 27, 2026. 74 points last time, usual line 47.5, final 54.",
+     "bets": 68,
+     "money": 80,
+     "on": "over",
+     "result": "Won"
+    },
     {
      "bet": "BUF at DEN, under 53.5",
      "info": "Dec 25, 2026. 63 points last time, usual line 46.4, final 44.",
@@ -60,20 +76,20 @@
      "result": "Won"
     },
     {
-     "bet": "DAL at IND, under 51.5",
-     "info": "Nov 8, 2026. 73 points last time, usual line 47.3, final 50.",
-     "bets": 74,
-     "money": 96,
-     "on": "over",
-     "result": "Won"
-    },
-    {
      "bet": "LV at SF, under 51.5",
      "info": "Nov 8, 2026. 71 points last time, usual line 47.2, final 55.",
      "bets": 74,
      "money": 95,
      "on": "over",
      "result": "Lost"
+    },
+    {
+     "bet": "DAL at IND, under 51.5",
+     "info": "Nov 8, 2026. 73 points last time, usual line 47.3, final 50.",
+     "bets": 74,
+     "money": 96,
+     "on": "over",
+     "result": "Won"
     },
     {
      "bet": "BAL at BUF, under 54.5",

@@ -3,11 +3,11 @@ name: NFL public check
 # Counts Kalshi purchases before NFL games and checks the rematch theory. Paper only:
 # reads public prices, has no account or key, and can't place a bet.
 on:
-  schedule:                      # UTC. Central time (winter) in the comments
-    - cron: "17 17 * * 0,6"      # Sat, Sun 11:17 AM
-    - cron: "23 20 * * 0,6"      # Sat, Sun 2:23 PM
-    - cron: "7 0 * * 0,1,2,5"    # Sat, Sun, Mon, Thu 6:07 PM
-    - cron: "43 0 * * 0,1,2,5"   # Sat, Sun, Mon, Thu 6:43 PM
+  schedule:                      # UTC. GitHub starts these up to 7 hours late, so run hourly all day on game days
+    - cron: "13 * * * 0,1,6"     # Sat night through Mon
+    - cron: "13 0-3 * * 2"       # Mon evening, Central
+    - cron: "13 8-23 * * 4"      # Thu, Central
+    - cron: "13 0-3 * * 5"       # Thu evening, Central
   workflow_dispatch:
 
 permissions:
