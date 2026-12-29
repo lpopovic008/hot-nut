@@ -6,6 +6,7 @@ on:
     inputs:
       season: { default: "2026" }
       week: { default: "16" }
+      games: { default: "" }
 permissions:
   contents: write
 concurrency:
@@ -17,9 +18,10 @@ jobs:
     env:
       SEASON: ${{ inputs.season }}
       WEEK: ${{ inputs.week }}
+      GAMES: ${{ inputs.games }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 nfl-public/live_flow.py --season "$SEASON" --week "$WEEK"
+      - run: python3 nfl-public/live_flow.py --season "$SEASON" --week "$WEEK" --games "$GAMES"
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
