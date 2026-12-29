@@ -1,0 +1,28 @@
+name: NFL live picks
+
+# What people bought during past games, minute by minute. Public data only, can't bet.
+on:
+  workflow_dispatch:
+    inputs:
+      season: { default: "2026" }
+      week: { default: "16" }
+permissions:
+  contents: write
+concurrency:
+  group: nfl-live-flow
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SEASON: ${{ inputs.season }}
+      WEEK: ${{ inputs.week }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 nfl-public/live_flow.py --season "$SEASON" --week "$WEEK"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add nfl-public/live
+          git diff --staged --quiet && exit 0
+          git commit -m "NFL live picks [skip ci]" && git pull --rebase && git push
