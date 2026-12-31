@@ -1,16 +1,16 @@
-Run Thu Dec 31 2026 10:21 AM Central
+Run Thu Dec 31 2026 04:39 PM Central
 
 CIN vs BAL   (24 hours up to now)
-  WINNER: 6,931 bets, $214,381
-    Bets     50% CIN / 50% BAL
-    Dollars  67% CIN / 33% BAL
-    Without bets of $5,000+ (3): dollars 67% CIN / 33% BAL
-  TOTAL (about 51.5): 460 bets, $33,574
-    Bets     44% OVER / 56% UNDER
-    Dollars  67% OVER / 33% UNDER
-    Without bets of $5,000+ (1): dollars 60% OVER / 40% UNDER
+  WINNER: 14,396 bets, $633,940
+    Bets     46% CIN / 54% BAL
+    Dollars  73% CIN / 27% BAL
+    Without bets of $5,000+ (10): dollars 65% CIN / 35% BAL
+  TOTAL (about 51.5): 1,403 bets, $84,284
+    Bets     53% OVER / 47% UNDER
+    Dollars  68% OVER / 32% UNDER
+    Without bets of $5,000+ (1): dollars 65% OVER / 35% UNDER
     Lines counted: 47.5, 48.5, 49.5, 50.5, 51.5, 52.5, 53.5, 56.5. Far-off lines are left out.
-  LAST TIME (2026-10-25): CIN 35, BAL 13. Now CIN -11.5, total 51.5
+  LAST TIME (2026-10-25): CIN 35, BAL 13. Now CIN -10.5, total 51.5
   USUAL TOTAL for these teams: 46.7. Today is 4.8 above
-  THEORY: public part fails for BAL +11.5 (50% of bets on CIN, needs 65%)
+  THEORY: public part fails for BAL +10.5 (46% of bets on CIN, needs 65%)
 
