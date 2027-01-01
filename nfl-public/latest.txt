@@ -1,16 +1,2 @@
-Run Thu Dec 31 2026 09:46 PM Central
-
-CIN vs BAL   (24 hours up to about kickoff)
-  WINNER: 32,800 bets, $1,719,245
-    Bets     42% CIN / 58% BAL
-    Dollars  73% CIN / 27% BAL
-    Without bets of $5,000+ (33): dollars 63% CIN / 37% BAL
-  TOTAL (about 51.5): 4,084 bets, $706,269
-    Bets     57% OVER / 43% UNDER
-    Dollars  78% OVER / 22% UNDER
-    Without bets of $5,000+ (11): dollars 72% OVER / 28% UNDER
-    Lines counted: 47.5, 48.5, 49.5, 50.5, 51.5, 52.5, 53.5, 56.5. Far-off lines are left out.
-  LAST TIME (2026-10-25): CIN 35, BAL 13. Now CIN -10.5, total 52.5
-  USUAL TOTAL for these teams: 46.7. Today is 5.8 above
-  THEORY: public part fails for BAL +10.5 (42% of bets on CIN, needs 65%)
-
+Run Fri Jan 01 2027 12:39 AM Central
+No matching games. Kalshi uses codes like JAC, LAR, LAC, LV, NYG, WAS.
